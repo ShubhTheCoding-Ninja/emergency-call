@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0,
+    viewport-fit=cover, user-scalable=no" />
+  <title>EmergencyCall</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- SCREEN: HOME -->
+  <div id="screen-home" class="screen active">
+
+    <div class="topbar">
+      <div class="logo">
+        <span class="logo-white">Emergency</span>
+        <span class="logo-red">Call</span>
+      </div>
+      <div class="badge" id="status-badge">
+        <span class="dot"></span>
+        <span class="badge-text">Starting</span>
+      </div>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="nearby-pill" id="nearby-pill">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"
+          stroke="#0A84FF" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="9" cy="7" r="4" stroke="#0A84FF"
+          stroke-width="2"/>
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87"
+          stroke="#0A84FF" stroke-width="2" stroke-linecap="round"/>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"
+          stroke="#0A84FF" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span id="nearby-text">0 people nearby</span>
+    </div>
+
+    <!-- SOS Button -->
+    <div class="sos-wrap" id="sos-wrap">
+      <div class="sos-ring ring1"></div>
+      <div class="sos-ring ring2"></div>
+      <button class="sos-btn" id="sos-btn" onclick="sendSOS()">
+        <div class="sos-inner">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94
+              a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"
+              fill="white" opacity="0.9"/>
+            <line x1="12" y1="9" x2="12" y2="13"
+              stroke="#FF3B30" stroke-width="2.5"
+              stroke-linecap="round"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"
+              stroke="#FF3B30" stroke-width="2.5"
+              stroke-linecap="round"/>
+          </svg>
+          <div class="sos-label">SOS</div>
+          <div class="sos-sub">CALL FOR HELP</div>
+        </div>
+      </button>
+    </div>
+
+    <div class="status-text" id="status-text">Starting up...</div>
+
+    <div class="spacer"></div>
+
+    <div class="info-card">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <path d="M8 6l4-4 4 4" stroke="#0A84FF"
+          stroke-width="2" stroke-linecap="round"/>
+        <path d="M12 2v13" stroke="#0A84FF"
+          stroke-width="2" stroke-linecap="round"/>
+        <path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0
+          4 15.25" stroke="#0A84FF" stroke-width="2"
+          stroke-linecap="round"/>
+      </svg>
+      <div class="info-text">
+        No internet or SIM needed<br/>
+        Works via Bluetooth + WiFi Direct
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SCREEN: INCOMING -->
+  <div id="screen-incoming" class="screen">
+
+    <div class="spacer"></div>
+
+    <div class="incoming-icon-wrap" id="incoming-icon-wrap">
+      <div class="incoming-glow"></div>
+      <div class="incoming-icon">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94
+            a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"
+            fill="#FF3B30"/>
+          <line x1="12" y1="9" x2="12" y2="13"
+            stroke="white" stroke-width="2.5"
+            stroke-linecap="round"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"
+            stroke="white" stroke-width="2.5"
+            stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="incoming-label">EMERGENCY ALERT</div>
+
+    <div class="incoming-title">Someone nearby<br/>needs help</div>
+
+    <div class="peer-chip" id="peer-chip">Nearby Person</div>
+
+    <div class="spacer"></div>
+
+    <div class="call-actions">
+      <div class="call-action-wrap">
+        <button class="action-btn ignore-btn" onclick="ignoreCall()">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <path d="M13.73 21a2 2 0 0 1-3.46 0l-8-14A2 2 0 0
+              1 4 4h16a2 2 0 0 1 1.73 3z"
+              fill="#8E8E93"/>
+          </svg>
+        </button>
+        <div class="action-label">Ignore</div>
+      </div>
+
+      <div class="call-action-wrap">
+        <button class="action-btn accept-btn" onclick="acceptCall()">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79
+              0 0 1 11.61 19a19.5 19.5 0 0 1-6-6A19.79 19.79 0
+              0 1 3.09 4.18 2 2 0 0 1 5.09 2h3a2 2 0 0 1 2
+              1.72c.127.96.361 1.903.7 2.81a2 2 0 0
+              1-.45 2.11L9.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2
+              2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0
+              0 1 22 16.92z" fill="white"/>
+          </svg>
+        </button>
+        <div class="action-label" style="color:#30D158">Accept</div>
+      </div>
+    </div>
+
+    <div style="height: 50px"></div>
+
+  </div>
+
+  <!-- SCREEN: CALL -->
+  <div id="screen-call" class="screen">
+
+    <div class="topbar" style="justify-content:center; padding-top:24px">
+      <div class="live-badge">
+        <span class="live-dot"></span>
+        LIVE
+      </div>
+    </div>
+
+    <div class="spacer"></div>
+
+    <canvas id="waveform" width="300" height="80"></canvas>
+
+    <div class="call-status">Connected</div>
+    <div class="call-timer" id="call-timer">00:00</div>
+
+    <div class="spacer"></div>
+
+    <div class="call-controls">
+
+      <div class="ctrl-wrap">
+        <button class="ctrl-btn" id="mute-btn" onclick="toggleMute()">
+          <svg id="mic-icon" width="26" height="26"
+            viewBox="0 0 24 24" fill="none">
+            <rect x="9" y="2" width="6" height="11" rx="3"
+              fill="#8E8E93"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"
+              stroke="#8E8E93" stroke-width="2"
+              stroke-linecap="round"/>
+            <line x1="12" y1="19" x2="12" y2="23"
+              stroke="#8E8E93" stroke-width="2"
+              stroke-linecap="round"/>
+            <line x1="8" y1="23" x2="16" y2="23"
+              stroke="#8E8E93" stroke-width="2"
+              stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="ctrl-label" id="mute-label">Mute</div>
+      </div>
+
+      <div class="ctrl-wrap">
+        <button class="ctrl-btn end-call-btn" onclick="endCall()">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
+            <path d="M13.73 21a2 2 0 0 1-3.46 0l-8-14A2 2 0 0
+              1 4 4h16a2 2 0 0 1 1.73 3z" fill="white"/>
+          </svg>
+        </button>
+        <div class="ctrl-label">End Call</div>
+      </div>
+
+      <div class="ctrl-wrap">
+        <button class="ctrl-btn" id="speaker-btn"
+          onclick="toggleSpeaker()">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"
+              fill="#8E8E93"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"
+              stroke="#8E8E93" stroke-width="2"
+              stroke-linecap="round"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"
+              stroke="#8E8E93" stroke-width="2"
+              stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="ctrl-label">Speaker</div>
+      </div>
+
+    </div>
+
+    <div style="height:60px"></div>
+
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,403 @@
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:       #080810;
+  --surface:  #12121E;
+  --card:     #1A1A2E;
+  --red:      #FF3B30;
+  --red-dim:  rgba(255,59,48,0.18);
+  --green:    #30D158;
+  --green-dim:rgba(48,209,88,0.18);
+  --blue:     #0A84FF;
+  --blue-dim: rgba(10,132,255,0.18);
+  --white:    #FFFFFF;
+  --grey:     #8E8E93;
+  --grey-dim: #1C1C2E;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--white);
+  font-family: -apple-system, BlinkMacSystemFont,
+    'SF Pro Display', 'Segoe UI', sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Screens ── */
+.screen {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  height: 100dvh;
+  width: 100%;
+  padding: 0 24px;
+  background: linear-gradient(180deg, #0D0D1A 0%, #080810 100%);
+  animation: fadeIn 0.35s ease;
+}
+.screen.active { display: flex; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.spacer { flex: 1; }
+
+/* ── Topbar ── */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding-top: env(safe-area-inset-top, 20px);
+  padding-top: max(env(safe-area-inset-top), 20px);
+  margin-bottom: 0;
+}
+
+.logo { font-size: 22px; font-weight: 800; }
+.logo-white { color: var(--white); }
+.logo-red   { color: var(--red); margin-left: 6px; }
+
+/* ── Status Badge ── */
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: var(--grey-dim);
+  border: 1px solid rgba(142,142,147,0.3);
+  transition: all 0.4s ease;
+}
+.badge.ready {
+  background: var(--green-dim);
+  border-color: rgba(48,209,88,0.4);
+}
+.badge .dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--grey);
+  transition: background 0.4s;
+}
+.badge.ready .dot { background: var(--green); }
+.badge-text { font-size: 12px; font-weight: 600; color: var(--grey); }
+.badge.ready .badge-text { color: var(--green); }
+
+/* ── Nearby Pill ── */
+.nearby-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: var(--blue-dim);
+  border: 1px solid rgba(10,132,255,0.4);
+  border-radius: 30px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--blue);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.nearby-pill.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── SOS Button ── */
+.sos-wrap {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sos-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid var(--red);
+  animation: sosPulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+.ring1 { animation-delay: 0s; }
+.ring2 { animation-delay: 0.8s; }
+
+@keyframes sosPulse {
+  0%   { width: 180px; height: 180px; opacity: 0.5; }
+  100% { width: 260px; height: 260px; opacity: 0; }
+}
+
+.sos-btn {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  background: radial-gradient(circle at 40% 35%,
+    #FF6B6B, #FF3B30, #CC1010);
+  box-shadow:
+    0 0 60px rgba(255,59,48,0.45),
+    0 0 120px rgba(255,59,48,0.2),
+    inset 0 1px 0 rgba(255,255,255,0.2);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sos-btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 0 30px rgba(255,59,48,0.3);
+}
+
+.sos-btn.disabled {
+  background: radial-gradient(circle, #3A3A4A, #2C2C3E);
+  box-shadow: none;
+}
+
+.sos-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.sos-label {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  color: white;
+}
+
+.sos-sub {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  color: rgba(255,255,255,0.8);
+}
+
+/* ── Status Text ── */
+.status-text {
+  color: var(--grey);
+  font-size: 14px;
+  margin-top: 24px;
+  text-align: center;
+}
+
+/* ── Info Card ── */
+.info-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 16px;
+  background: var(--card);
+  border-radius: 16px;
+  margin-bottom: max(env(safe-area-inset-bottom), 32px);
+}
+.info-text {
+  font-size: 12px;
+  color: rgba(142,142,147,0.8);
+  line-height: 1.6;
+}
+
+/* ── Incoming Screen ── */
+.incoming-icon-wrap {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: incomingPulse 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes incomingPulse {
+  from { transform: scale(0.94); }
+  to   { transform: scale(1.06); }
+}
+
+.incoming-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--red-dim);
+  border: 2px solid rgba(255,59,48,0.5);
+  box-shadow: 0 0 50px rgba(255,59,48,0.35);
+}
+
+.incoming-icon {
+  position: relative;
+  z-index: 1;
+}
+
+.incoming-label {
+  margin-top: 36px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--red);
+}
+
+.incoming-title {
+  margin-top: 12px;
+  font-size: 30px;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.2;
+  color: var(--white);
+}
+
+.peer-chip {
+  margin-top: 12px;
+  padding: 8px 16px;
+  background: var(--grey-dim);
+  border-radius: 20px;
+  font-size: 14px;
+  color: var(--grey);
+}
+
+/* ── Call Actions ── */
+.call-actions {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 40px;
+}
+
+.call-action-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.action-btn {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ignore-btn {
+  background: var(--grey-dim);
+}
+
+.accept-btn {
+  background: var(--green);
+  box-shadow: 0 0 30px rgba(48,209,88,0.45);
+  width: 84px;
+  height: 84px;
+}
+
+.action-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--grey);
+}
+
+/* ── Live Badge ── */
+.live-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  background: var(--green-dim);
+  border: 1px solid rgba(48,209,88,0.4);
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--green);
+}
+
+.live-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: liveBlink 1s ease infinite alternate;
+}
+
+@keyframes liveBlink {
+  from { opacity: 1; }
+  to   { opacity: 0.3; }
+}
+
+/* ── Waveform ── */
+#waveform {
+  margin: 40px auto 0;
+  display: block;
+}
+
+/* ── Call Info ── */
+.call-status {
+  margin-top: 32px;
+  font-size: 15px;
+  color: rgba(255,255,255,0.45);
+}
+
+.call-timer {
+  font-size: 56px;
+  font-weight: 200;
+  letter-spacing: 2px;
+  color: var(--white);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Call Controls ── */
+.call-controls {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  width: 100%;
+  padding: 0 40px;
+  margin-bottom: max(env(safe-area-inset-bottom), 40px);
+}
+
+.ctrl-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.ctrl-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: none;
+  background: var(--grey-dim);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s;
+}
+
+.ctrl-btn.active {
+  background: var(--red-dim);
+  border: 1px solid rgba(255,59,48,0.4);
+}
+
+.end-call-btn {
+  width: 80px !important;
+  height: 80px !important;
+  background: var(--red) !important;
+  box-shadow: 0 0 30px rgba(255,59,48,0.4);
+}
+
+.ctrl-label {
+  font-size: 12px;
+  color: var(--grey);
+}

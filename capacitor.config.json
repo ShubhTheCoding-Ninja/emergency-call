@@ -1,0 +1,19 @@
+{
+  "appId": "com.emergency.call",
+  "appName": "EmergencyCall",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "ios": {
+    "contentInset": "always",
+    "backgroundColor": "#080810"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_icon_config_sample",
+      "iconColor": "#FF3B30",
+      "sound": "beep.wav"
+    }
+  }
+}
